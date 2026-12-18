@@ -1,0 +1,46 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy">
+    <h1>{{ site.hero }}</h1>
+    <p class="lead">{{ site.description }}</p>
+  </div>
+  <figure class="floor" data-picker>
+    <svg viewBox="0 0 560 300" role="img" aria-label="Kovorking qavat rejasi">
+      <rect x="6" y="6" width="548" height="288" class="wall"/>
+      <path d="M200 6v120M200 180v114M380 6v288" class="inner"/>
+      <g class="zone" data-pick="desk" tabindex="0" role="button" aria-label="Umumiy zona">
+        <rect x="16" y="16" width="174" height="268" class="floorbg"/>
+        <g class="desks"><rect x="34" y="34" width="56" height="34"/><rect x="110" y="34" width="56" height="34" class="busy"/><rect x="34" y="96" width="56" height="34"/><rect x="110" y="96" width="56" height="34"/><rect x="34" y="158" width="56" height="34" class="busy"/><rect x="110" y="158" width="56" height="34"/><rect x="34" y="220" width="56" height="34"/><rect x="110" y="220" width="56" height="34" class="busy"/></g>
+      </g>
+      <g class="zone" data-pick="office" tabindex="0" role="button" aria-label="Shaxsiy ofislar">
+        <rect x="210" y="16" width="160" height="100" class="floorbg"/><rect x="210" y="190" width="160" height="94" class="floorbg"/>
+        <text x="290" y="72">Ofis A</text><text x="290" y="242">Ofis B</text>
+      </g>
+      <g class="zone" data-pick="room" tabindex="0" role="button" aria-label="Majlis xonasi">
+        <rect x="390" y="16" width="154" height="268" class="floorbg"/>
+        <ellipse cx="467" cy="150" rx="40" ry="90" class="table"/>
+        <text x="467" y="155">Majlis</text>
+      </g>
+      <text x="290" y="158" class="hall">Kofe va kirish</text>
+    </svg>
+    <figcaption>
+      <div data-panel="desk"><b>Umumiy zona: 8 stol, bugun 5 tasi bo‘sh.</b> 20 000 so‘m / soat. Rejadagi zonani tanlang. <a href="{% url 'contact' %}?workspace_type=Umumiy+ish+joyi">Stol band qilish</a></div>
+      <div data-panel="office" hidden><b>Shaxsiy ofis, 4 kishigacha.</b> Oylik, qulflanadigan eshik va yuridik manzil. <a href="{% url 'contact' %}?workspace_type=Shaxsiy+ofis">Ofis so‘rash</a></div>
+      <div data-panel="room" hidden><b>Majlis xonasi, 10 kishigacha.</b> Ekran va doska bor, soatbay. <a href="{% url 'contact' %}?workspace_type=Majlis+xonasi">Xona band qilish</a></div>
+    </figcaption>
+  </figure>
+</section>
+<section class="wrap block">
+  <div class="block-head"><h2>Tariflar</h2><p>Internet, kofe va printer narxga kiradi.</p></div>
+  <div class="groups">{% include "business_sites/_items.html" %}</div>
+</section>
+<section class="wrap block perks">
+  <h2>Har kuni ishlatadiganlaringiz</h2>
+  <ul><li><b>1 Gbit/s internet</b>Optika va zaxira liniya.</li><li><b>Sokin xona</b>Telefonda gaplashish uchun kabinalar.</li><li><b>Kofe va choy</b>Cheklovsiz, har tarifda.</li><li><b>Printer va skaner</b>Oyiga 100 varaq bepul.</li></ul>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
